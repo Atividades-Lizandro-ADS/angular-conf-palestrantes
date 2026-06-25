@@ -1,0 +1,16 @@
+<div class="card">
+  <img class="card__foto" [src]="palestrante().foto" [alt]="palestrante().nome" />
+  <div class="card__body">
+    <div class="card__badges">
+      <span class="badge trilha" [class]="trilhaClass()">{{ palestrante().trilha }}</span>
+      <span class="badge nivel" [class]="nivelClass()">{{ palestrante().nivel }}</span>
+    </div>
+    <h3 class="card__nome">{{ palestrante().nome }}</h3>
+    <p class="card__cargo">{{ palestrante().cargo }} · {{ palestrante().empresa }}</p>
+    <p class="card__tema">{{ palestrante().temaPalestra }}</p>
+    <div class="card__footer">
+      <span class="card__dia">Dia {{ palestrante().dia }}</span>
+      <span class="card__horario">{{ palestrante().horario }}</span>
+    </div>
+  </div>
+</div>

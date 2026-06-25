@@ -1,0 +1,24 @@
+<div class="palestrantes-page">
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <header class="page-header">
+    <div class="header-inner">
+      <div class="logo-mark">◈</div>
+      <div class="header-text">
+        <div class="header-topping">Palestrantes · Angular Conf 2026</div>
+        <h1 class="header-title">Conheça os palestrantes</h1>
+      </div>
+    </div>
+  </header>
+
+  <main class="palestrantes-grid">
+    @if (palestrantes().length === 0) {
+      <p class="carregando">Carregando palestrantes...</p>
+    } @else {
+      @for (p of palestrantes(); track p.id) {
+        <app-palestrantes-card [palestrante]="p" />
+      }
+    }
+  </main>
+</div>
