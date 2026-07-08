@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { PalestrantesList } from './componentes/palestrantes-list/palestrantes-list';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [PalestrantesList],
+  imports: [RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
