@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 import { catchError, map, tap } from 'rxjs/operators';
 import { Palestrante } from '../interfaces/palestrante';
@@ -22,6 +22,17 @@ export class PalestranteService {
       map(palestrantes => palestrantes.filter(p => p.empresa === empresa)),
       catchError((erro: HttpErrorResponse) => {
         console.error('Falha ao buscar palestrantes.', erro);
+        return of<Palestrante[]>([]);
+      }),
+    );
+  }
+
+  buscarPalestrantesPorNome(nome: string): Observable<Palestrante[]> {
+    const params = new HttpParams().set('campo', 'nome').set('valor', nome);
+    return this.http.get<Palestrante[]>(API, { params }).pipe(
+      tap(palestrantes => console.log(`${palestrantes.length} palestrante(s) recebido(s) da API (busca por nome: "${nome}").`)),
+      catchError((erro: HttpErrorResponse) => {
+        console.error('Falha ao buscar palestrantes por nome.', erro);
         return of<Palestrante[]>([]);
       }),
     );
